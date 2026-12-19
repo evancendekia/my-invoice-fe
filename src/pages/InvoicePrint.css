@@ -1,0 +1,260 @@
+/* A4 print layout for InvoicePrint. Plain CSS, all classes scoped with `ip-`. */
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+.ip-root {
+  min-height: 100vh;
+  background: #e9eef1;
+  padding: 24px 0 48px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #023047;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.ip-toolbar {
+  width: 210mm;
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ip-toolbar a {
+  color: #023047;
+  font-size: 13px;
+}
+
+.ip-button {
+  background: #219ebc;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ip-button:hover {
+  background: #1a87a1;
+}
+
+/* The sheet: on screen it mimics A4 (210mm wide, 15mm padding = @page margin). */
+.ip-page {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 15mm;
+  box-sizing: border-box;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(2, 48, 71, 0.15);
+  font-size: 10pt;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+.ip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.ip-sender-name {
+  font-size: 20pt;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.ip-muted {
+  color: #52646e;
+  font-size: 9pt;
+}
+
+.ip-meta {
+  text-align: right;
+}
+
+.ip-title {
+  font-size: 22pt;
+  font-weight: 700;
+  letter-spacing: 3px;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.ip-meta table {
+  margin-left: auto;
+  border-collapse: collapse;
+  font-size: 9pt;
+}
+
+.ip-meta td {
+  padding: 1px 0 1px 12px;
+}
+
+.ip-meta td:first-child {
+  color: #52646e;
+}
+
+.ip-meta td:last-child {
+  font-weight: 600;
+}
+
+.ip-rule {
+  border: 0;
+  border-top: 1.5px solid #219ebc;
+  margin: 14px 0 18px;
+}
+
+.ip-label {
+  font-size: 8pt;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #52646e;
+  margin-bottom: 2px;
+}
+
+.ip-billto {
+  margin-bottom: 18px;
+}
+
+.ip-billto strong {
+  font-size: 11pt;
+}
+
+.ip-items {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ip-items th {
+  text-align: left;
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1.5px solid #023047;
+  padding: 6px 8px;
+}
+
+.ip-items td {
+  padding: 8px;
+  border-bottom: 1px solid #d5dde2;
+  vertical-align: top;
+}
+
+.ip-items .ip-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ip-total {
+  display: flex;
+  justify-content: flex-end;
+  gap: 32px;
+  padding: 10px 8px;
+  font-size: 12pt;
+  font-weight: 700;
+  border-bottom: 1.5px solid #023047;
+}
+
+.ip-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 22px;
+  min-height: 30mm;
+}
+
+.ip-bank table {
+  border-collapse: collapse;
+}
+
+.ip-bank td {
+  padding: 1px 16px 1px 0;
+}
+
+.ip-bank td:first-child {
+  color: #52646e;
+}
+
+.ip-bank td:last-child {
+  font-weight: 600;
+}
+
+.ip-footer {
+  margin-top: 36px;
+  font-style: italic;
+}
+
+/* Stamps: outline style so they stay readable in black-and-white.
+   They sit in the bottom row next to the bank details, so they never cover items. */
+.ip-stamp {
+  margin-left: auto;
+  margin-right: 8mm;
+  transform: rotate(-12deg);
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  padding: 6px 18px;
+  text-align: center;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.ip-stamp-text {
+  font-size: 28pt;
+  font-weight: 800;
+  letter-spacing: 4px;
+  line-height: 1.1;
+}
+
+.ip-stamp-date {
+  font-size: 9pt;
+  font-weight: 600;
+}
+
+.ip-stamp-paid {
+  color: #2b8a3e;
+}
+
+.ip-stamp-cancelled {
+  color: #6b7280;
+}
+
+.ip-message {
+  width: 210mm;
+  margin: 40px auto;
+  text-align: center;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .ip-root {
+    background: #fff;
+    padding: 0;
+    min-height: 0;
+  }
+
+  .ip-no-print {
+    display: none !important;
+  }
+
+  /* @page provides the 15mm margins when printing. */
+  .ip-page {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+  }
+}
