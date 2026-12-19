@@ -46,3 +46,10 @@ export function dateToPeriod(dateString) {
 export function isBeforeToday(dateString) {
   return Boolean(dateString) && dateString < today();
 }
+
+/** Whole days from `dateString` until today (Jakarta); positive when the date is in the past. */
+export function daysSince(dateString) {
+  if (!dateString) return 0;
+  const ms = Date.parse(`${today()}T00:00:00Z`) - Date.parse(`${dateString}T00:00:00Z`);
+  return Math.round(ms / 86400000);
+}

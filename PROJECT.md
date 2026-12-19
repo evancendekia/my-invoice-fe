@@ -538,7 +538,7 @@ On Vercel: `VITE_API_URL` = Railway backend public URL. Do **not** rely on a `TZ
 
 ### Phase 3 — Output & delivery
 - [x] **[BE]** `/api/dashboard/summary`
-- [ ] **[FE]** Print page with LUNAS / DIBATALKAN stamps, WhatsApp helpers + buttons + "Tandai sebagai terkirim?" prompt, Dashboard with banner and metrics
+- [x] **[FE]** Print page with LUNAS / DIBATALKAN stamps, WhatsApp helpers + buttons + "Tandai sebagai terkirim?" prompt, Dashboard with banner and metrics
 
 **Done when:** a one-page A4 PDF looks right in black-and-white, and the WhatsApp message opens correctly prefilled.
 
