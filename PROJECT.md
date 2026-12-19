@@ -532,7 +532,7 @@ On Vercel: `VITE_API_URL` = Railway backend public URL. Do **not** rely on a `TZ
 
 ### Phase 2 — Core invoicing
 - [x] **[BE]** Settings, Clients, invoice number allocation, generate preview + generate, invoices list/detail, items update, send/pay/unpay/cancel with allowed-actions enforcement, manual create
-- [ ] **[FE]** Settings page, Clients page, Invoices list + filters + `StatusBadge`, `GenerateModal`, InvoiceDetail with `ItemsEditor`, `MarkPaidModal`, all actions, manual create
+- [x] **[FE]** Settings page, Clients page, Invoices list + filters + `StatusBadge`, `GenerateModal`, InvoiceDetail with `ItemsEditor`, `MarkPaidModal`, all actions, manual create
 
 **Done when:** I can generate December invoices for both gyms, edit an item, mark one paid, unpay it, cancel one, and see OVERDUE for a past due date.
 

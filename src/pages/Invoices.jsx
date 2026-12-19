@@ -13,6 +13,7 @@ import { dateToPeriod, periodLabel, periodToDate } from '../lib/dates.js';
 import { formatDateShort, formatRupiah } from '../lib/format.js';
 import { allowedActions } from '../lib/status.js';
 import { notifyError, notifySuccess } from '../lib/notify.js';
+import { SUCCESS_MESSAGE, confirmCopy } from '../lib/invoiceActions.js';
 import StatusBadge from '../components/StatusBadge.jsx';
 import { PageError, PageLoader } from '../components/PageState.jsx';
 import GenerateModal from '../components/GenerateModal.jsx';
@@ -115,10 +116,7 @@ export default function Invoices() {
     setBusy(true);
     try {
       const updated = await invoiceApi[action](invoice.id);
-      const messages = {
-        send: 'ditandai terkirim', unpay: 'pelunasan dibatalkan', cancel: 'dibatalkan',
-      };
-      notifySuccess(`${updated.number} ${messages[action]}`);
+      notifySuccess(`${updated.number} ${SUCCESS_MESSAGE[action]}`);
       setConfirm(null);
       load();
     } catch (err) {
@@ -134,18 +132,7 @@ export default function Invoices() {
     else setConfirm({ action, invoice });
   }
 
-  const confirmCopy = confirm && {
-    cancel: {
-      title: 'Batalkan invoice?',
-      message: `${confirm.invoice.number} akan dibatalkan. Invoice yang dibatalkan tidak bisa diaktifkan lagi dan nomornya tidak dipakai ulang.`,
-      confirmLabel: 'Batalkan invoice',
-    },
-    unpay: {
-      title: 'Batalkan pelunasan?',
-      message: `${confirm.invoice.number} akan kembali menjadi belum dibayar dan data pembayaran dihapus.`,
-      confirmLabel: 'Batalkan pelunasan',
-    },
-  }[confirm.action];
+  const copy = confirm && confirmCopy(confirm.action, confirm.invoice);
 
   return (
     <Stack>
@@ -249,9 +236,9 @@ export default function Invoices() {
       />
       <ConfirmModal
         opened={Boolean(confirm)}
-        title={confirmCopy?.title}
-        message={confirmCopy?.message}
-        confirmLabel={confirmCopy?.confirmLabel}
+        title={copy?.title}
+        message={copy?.message}
+        confirmLabel={copy?.confirmLabel}
         loading={busy}
         onClose={() => setConfirm(null)}
         onConfirm={() => runSimple(confirm.action, confirm.invoice)}
