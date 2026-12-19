@@ -6,6 +6,7 @@ import {
 import {
   IconArrowLeft, IconBan, IconCash, IconCheck, IconFilePlus, IconPrinter, IconRotate, IconSend, IconX,
 } from '@tabler/icons-react';
+import { api } from '../api.js';
 import { invoiceApi } from '../lib/invoiceApi.js';
 import { periodLabel } from '../lib/dates.js';
 import { formatDate, formatDateTime, formatRupiah } from '../lib/format.js';
@@ -16,6 +17,7 @@ import StatusBadge from '../components/StatusBadge.jsx';
 import ItemsEditor from '../components/ItemsEditor.jsx';
 import MarkPaidModal from '../components/MarkPaidModal.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
+import WhatsAppButton from '../components/WhatsAppButton.jsx';
 import { PageError, PageLoader } from '../components/PageState.jsx';
 
 function Field({ label, children }) {
@@ -57,6 +59,7 @@ export default function InvoiceDetail() {
   const [payOpen, setPayOpen] = useState(false);
   const [confirmAction, setConfirmAction] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [settings, setSettings] = useState(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -73,6 +76,11 @@ export default function InvoiceDetail() {
   useEffect(() => {
     load();
   }, [load]);
+
+  // Prefetched so the WhatsApp link can open synchronously on click.
+  useEffect(() => {
+    api.get('/api/settings').then(setSettings).catch(() => {});
+  }, []);
 
   async function runAction(action) {
     setBusy(true);
@@ -133,6 +141,14 @@ export default function InvoiceDetail() {
           >
             Print / PDF
           </Button>
+          {invoice.status !== 'CANCELLED' && (
+            <WhatsAppButton
+              invoice={invoice}
+              settings={settings}
+              kinds={invoice.status === 'UNPAID' ? ['invoice', 'reminder'] : ['invoice']}
+              onUpdated={setInvoice}
+            />
+          )}
           {allowed.send && (
             <Button variant="light" leftSection={<IconSend size={16} />} loading={busy} onClick={() => runAction('send')}>
               Tandai terkirim
