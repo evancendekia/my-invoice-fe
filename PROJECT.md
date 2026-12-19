@@ -537,7 +537,7 @@ On Vercel: `VITE_API_URL` = Railway backend public URL. Do **not** rely on a `TZ
 **Done when:** I can generate December invoices for both gyms, edit an item, mark one paid, unpay it, cancel one, and see OVERDUE for a past due date.
 
 ### Phase 3 — Output & delivery
-- [ ] **[BE]** `/api/dashboard/summary`
+- [x] **[BE]** `/api/dashboard/summary`
 - [ ] **[FE]** Print page with LUNAS / DIBATALKAN stamps, WhatsApp helpers + buttons + "Tandai sebagai terkirim?" prompt, Dashboard with banner and metrics
 
 **Done when:** a one-page A4 PDF looks right in black-and-white, and the WhatsApp message opens correctly prefilled.
