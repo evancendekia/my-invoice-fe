@@ -526,7 +526,7 @@ On Vercel: `VITE_API_URL` = Railway backend public URL. Do **not** rely on a `TZ
 - [x] **[BE]** Express app: CORS, JSON, error handler, `/api/health` (with db check), auth (`/api/auth/login` + middleware), idle Prisma disconnect
 - [x] **[BE]** `lib/dates.js`, `lib/status.js`
 - [x] **[FE]** Vite + Mantine + router + theme, `api.js`, `auth.js`, `ServerStatusGate`, Login page, AppShell with empty pages
-- [ ] **[FE]** `lib/dates.js`, `lib/format.js`, `lib/status.js`
+- [x] **[FE]** `lib/dates.js`, `lib/format.js`, `lib/status.js`
 
 **Done when:** locally, FE shows the "connecting" state while BE is down, then the login page once BE is up, and logging in reaches the empty Dashboard.
 
