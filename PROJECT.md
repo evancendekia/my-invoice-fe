@@ -543,7 +543,7 @@ On Vercel: `VITE_API_URL` = Railway backend public URL. Do **not** rely on a `TZ
 **Done when:** a one-page A4 PDF looks right in black-and-white, and the WhatsApp message opens correctly prefilled.
 
 ### Phase 4 — Deploy, safety & polish
-- [ ] **[BE]** Railway setup notes in README, migrate-on-deploy, backup script, README for turning the backend off (manual vs Serverless)
+- [x] **[BE]** Railway setup notes in README, migrate-on-deploy, backup script, README for turning the backend off (manual vs Serverless)
 - [ ] **[FE]** `vercel.json`, Vercel env notes in README, Excel export of the invoice list (respects filters)
 
 **Done when:** FE on Vercel talks to BE on Railway; stopping the BE shows the "server sedang mati" page; starting it again works without data loss; a backup `.sql` file is produced locally.
