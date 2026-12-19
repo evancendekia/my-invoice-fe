@@ -531,7 +531,7 @@ On Vercel: `VITE_API_URL` = Railway backend public URL. Do **not** rely on a `TZ
 **Done when:** locally, FE shows the "connecting" state while BE is down, then the login page once BE is up, and logging in reaches the empty Dashboard.
 
 ### Phase 2 — Core invoicing
-- [ ] **[BE]** Settings, Clients, invoice number allocation, generate preview + generate, invoices list/detail, items update, send/pay/unpay/cancel with allowed-actions enforcement, manual create
+- [x] **[BE]** Settings, Clients, invoice number allocation, generate preview + generate, invoices list/detail, items update, send/pay/unpay/cancel with allowed-actions enforcement, manual create
 - [ ] **[FE]** Settings page, Clients page, Invoices list + filters + `StatusBadge`, `GenerateModal`, InvoiceDetail with `ItemsEditor`, `MarkPaidModal`, all actions, manual create
 
 **Done when:** I can generate December invoices for both gyms, edit an item, mark one paid, unpay it, cancel one, and see OVERDUE for a past due date.
